@@ -1,0 +1,17 @@
+{
+    "name": "kingbase/thinkorm4-kingbase",
+    "description": "KingbaseES connectors and SQL dialects for ThinkORM 4",
+    "type": "library",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.0.0",
+        "ext-pdo": "*",
+        "ext-pdo_kdb": "*",
+        "topthink/think-orm": "^4.0"
+    },
+    "autoload": {
+        "classmap": [
+            "src/"
+        ]
+    }
+}
