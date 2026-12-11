@@ -32,7 +32,7 @@
     {
       "id": "adapter.metadata.sqlsrv.qualified-table-name-variants@thinkorm4",
       "logical_id": "adapter.metadata.sqlsrv.qualified-table-name-variants",
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerMetadataTest",
       "method": "testQualifiedSchemaTableNameVariants",
       "framework": "thinkorm4",
@@ -1173,7 +1173,7 @@
     {
       "id": "adapter.metadata.mysql.full-field-structure@thinkorm4",
       "logical_id": "adapter.metadata.mysql.full-field-structure",
-      "file": "tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlMetadataTest",
       "method": "testFullFieldTypesAndColumnComment",
       "framework": "thinkorm4",
@@ -1199,7 +1199,7 @@
     {
       "id": "adapter.metadata.mysql.default-expressions@thinkorm4",
       "logical_id": "adapter.metadata.mysql.default-expressions",
-      "file": "tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlMetadataTest",
       "method": "testQuotedAndExpressionDefaults",
       "framework": "thinkorm4",
@@ -1275,7 +1275,7 @@
     {
       "id": "adapter.result.mysql.cursor-types@thinkorm4",
       "logical_id": "adapter.result.mysql.cursor-types",
-      "file": "tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/CursorResultTypeTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\CursorResultTypeTest",
       "method": "testMySqlCursorPreservesBinaryAndFloatTypes",
       "framework": "thinkorm4",
@@ -1301,7 +1301,7 @@
     {
       "id": "adapter.result.sqlserver.cursor-types@thinkorm4",
       "logical_id": "adapter.result.sqlserver.cursor-types",
-      "file": "tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/CursorResultTypeTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\CursorResultTypeTest",
       "method": "testSqlServerCursorReturnsIntegerStrings",
       "framework": "thinkorm4",
@@ -1891,7 +1891,7 @@
     {
       "id": "2.3.1@thinkorm4",
       "logical_id": "2.3.1",
-      "file": "tests/thinkorm4/sql-generation-execution/MySqlPolymorphicAssociationTest.php",
+      "file": "tests/thinkorm4/sql-generation-execution/mysql/MySqlPolymorphicAssociationTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlPolymorphicAssociationTest",
       "method": "testMorphTypeLiteral",
       "framework": "thinkorm4",
@@ -1917,7 +1917,7 @@
     {
       "id": "2.3.3@thinkorm4",
       "logical_id": "2.3.3",
-      "file": "tests/thinkorm4/sql-generation-execution/OracleModelFieldNameTest.php",
+      "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleModelFieldNameTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleModelFieldNameTest",
       "method": "testModelUpdateWithDsnUpperNamesOff",
       "framework": "thinkorm4",
@@ -1994,7 +1994,7 @@
     {
       "id": "2.4.1@thinkorm4",
       "logical_id": "2.4.1",
-      "file": "tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlMetadataTest",
       "method": "testFieldNamesAndTypes",
       "framework": "thinkorm4",
@@ -2020,7 +2020,7 @@
     {
       "id": "2.4.2@thinkorm4",
       "logical_id": "2.4.2",
-      "file": "tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlMetadataTest",
       "method": "testNullableFlags",
       "framework": "thinkorm4",
@@ -2046,7 +2046,7 @@
     {
       "id": "2.4.3@thinkorm4",
       "logical_id": "2.4.3",
-      "file": "tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlMetadataTest",
       "method": "testDefaultValues",
       "framework": "thinkorm4",
@@ -2072,7 +2072,7 @@
     {
       "id": "2.4.4@thinkorm4",
       "logical_id": "2.4.4",
-      "file": "tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\MySqlMetadataTest",
       "method": "testPrimaryAndAutoIncrementFlags",
       "framework": "thinkorm4",
@@ -2098,7 +2098,7 @@
     {
       "id": "2.4.5@thinkorm4",
       "logical_id": "2.4.5",
-      "file": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleMetadataTest",
       "method": "testNullableFlags",
       "framework": "thinkorm4",
@@ -2123,7 +2123,7 @@
     {
       "id": "2.4.6@thinkorm4",
       "logical_id": "2.4.6",
-      "file": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleMetadataTest",
       "method": "testPrimaryKeyFlags",
       "framework": "thinkorm4",
@@ -2148,7 +2148,7 @@
     {
       "id": "2.4.8@thinkorm4",
       "logical_id": "2.4.8",
-      "file": "tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleSequenceReturnTest",
       "method": "testSequenceInsertIdIsString",
       "framework": "thinkorm4",
@@ -2173,7 +2173,7 @@
     {
       "id": "2.4.9@thinkorm4",
       "logical_id": "2.4.9",
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerMetadataTest",
       "method": "testOriginalFieldStructure",
       "framework": "thinkorm4",
@@ -2502,7 +2502,7 @@
     {
       "id": "2.4.10@thinkorm4",
       "logical_id": "2.4.10",
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerMetadataTest",
       "method": "testQualifiedSchemaSameNameTables",
       "framework": "thinkorm4",
@@ -2535,7 +2535,7 @@
     {
       "id": "2.4.11@thinkorm4",
       "logical_id": "2.4.11",
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerMetadataTest",
       "method": "testDefaultSchemaSameNameTable",
       "framework": "thinkorm4",
@@ -2568,7 +2568,7 @@
     {
       "id": "adapter.metadata.sqlserver.unknown-table@thinkorm4",
       "logical_id": "adapter.metadata.sqlserver.unknown-table",
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerMetadataTest",
       "method": "testUnknownTableReturnsNoFields",
       "framework": "thinkorm4",
@@ -13114,7 +13114,7 @@
     {
       "id": "adapter.metadata.qualified-schema@thinkorm4",
       "logical_id": "adapter.metadata.qualified-schema",
-      "file": "tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/shared/SchemaMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SchemaMetadataTest",
       "method": "testQualifiedSchemaSameNameTables",
       "framework": "thinkorm4",
@@ -13140,7 +13140,7 @@
     {
       "id": "adapter.metadata.current-schema@thinkorm4",
       "logical_id": "adapter.metadata.current-schema",
-      "file": "tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/shared/SchemaMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SchemaMetadataTest",
       "method": "testDefaultSchemaSameNameTable",
       "framework": "thinkorm4",
@@ -13244,7 +13244,7 @@
     {
       "id": "adapter.metadata.oracle-explicit-default@thinkorm4",
       "logical_id": "adapter.metadata.oracle-explicit-default",
-      "file": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleMetadataTest",
       "method": "testExplicitDefaultMetadata",
       "framework": "thinkorm4",
@@ -13269,7 +13269,7 @@
     {
       "id": "adapter.key.oracle-currval-failure@thinkorm4",
       "logical_id": "adapter.key.oracle-currval-failure",
-      "file": "tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\OracleSequenceReturnTest",
       "method": "testReadCurrvalFailureAfterSuccessfulInsert",
       "framework": "thinkorm4",

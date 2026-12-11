@@ -1,6 +1,6 @@
 <?php
 namespace KingbaseTestSuite\ThinkORM4\CoreModes\SqlServer;
-require_once dirname(dirname(__DIR__)) . '/support/thinkorm4/sqlserver/Models.php';
+require_once dirname(dirname(dirname(__DIR__))) . '/support/thinkorm4/sqlserver/Models.php';
 
 /** SQL Server语法的共有功能迁移。三条来源路线使用完全相同的输入和断言。 */
 class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase

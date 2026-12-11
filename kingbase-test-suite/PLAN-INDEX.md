@@ -20,6 +20,8 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 五个功能目录只放适配断言；`framework-regression/{mysql,oracle,sqlserver,shared}/` 放原框架功能回归；`non-requirement/` 放存储程序、结果集与兼容边界。混合项目类已拆成独立可运行类。37 个上游来源文件整体归入 MySQL 回归包，内容、命名空间与断言保持原样。
 
+`sql-generation-execution/` 和 `metadata-primary-key/` 按模式分包；`shared/` 表示覆盖多个模式，不必然覆盖三种，具体以表中的「模式」为准。
+
 `--group adapter-points`、`framework-regression`、`non-requirement` 按实际包筛选；`core`、`core-modes-reference`、`stored-programs` 保留原运行分组。用例编号不变，旧类名筛选仍可定位拆分后的原方法；验收范围不变。
 
 ## 框架接入
@@ -55,9 +57,9 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 | --- | --- | --- | --- | --- | --- |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-blob@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllByKeysBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-by-keys-blob@thinkorm4` | 验收 |
-| `sql-generation-execution/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php) | `testMySqlCursorPreservesBinaryAndFloatTypes()` | mysql | `adapter.result.mysql.cursor-types@thinkorm4` | 验收 |
-| `sql-generation-execution/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/CursorResultTypeTest.php) | `testSqlServerCursorReturnsIntegerStrings()` | sqlserver | `adapter.result.sqlserver.cursor-types@thinkorm4` | 验收 |
-| `sql-generation-execution/` | [MySqlPolymorphicAssociationTest.php](tests/thinkorm4/sql-generation-execution/MySqlPolymorphicAssociationTest.php) | `testMorphTypeLiteral()` | mysql | `2.3.1@thinkorm4` | 验收 |
+| `sql-generation-execution/shared/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/shared/CursorResultTypeTest.php) | `testMySqlCursorPreservesBinaryAndFloatTypes()` | mysql | `adapter.result.mysql.cursor-types@thinkorm4` | 验收 |
+| `sql-generation-execution/shared/` | [CursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/shared/CursorResultTypeTest.php) | `testSqlServerCursorReturnsIntegerStrings()` | sqlserver | `adapter.result.sqlserver.cursor-types@thinkorm4` | 验收 |
+| `sql-generation-execution/mysql/` | [MySqlPolymorphicAssociationTest.php](tests/thinkorm4/sql-generation-execution/mysql/MySqlPolymorphicAssociationTest.php) | `testMorphTypeLiteral()` | mysql | `2.3.1@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBatchInsertAdapterTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertAdapterTest.php) | `testBatchInsertExplicitKeys()` | oracle | `thinkorm4.oracle.WriteTransactionTest::testBatchInsertExplicitKeys` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBatchInsertAdapterTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBatchInsertAdapterTest.php) | `testBatchInsertByKeys()` | oracle | `thinkorm4.oracle.WriteTransactionTest::testBatchInsertByKeys` | 验收 |
 
@@ -65,27 +67,27 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testFullFieldTypesAndColumnComment()` | mysql | `adapter.metadata.mysql.full-field-structure@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testQuotedAndExpressionDefaults()` | mysql | `adapter.metadata.mysql.default-expressions@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testFieldNamesAndTypes()` | mysql | `2.4.1@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testFullFieldTypesAndColumnComment()` | mysql | `adapter.metadata.mysql.full-field-structure@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testQuotedAndExpressionDefaults()` | mysql | `adapter.metadata.mysql.default-expressions@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testFieldNamesAndTypes()` | mysql | `2.4.1@thinkorm4` | 验收 |
 | `metadata-primary-key/oracle/` | [OracleConnectionAndFieldMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleConnectionAndFieldMetadataAdapterTest.php) | `testReadFieldNames()` | oracle | `thinkorm4.oracle.ConnectionMetadataTest::testReadFieldNames` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testNullableFlags()` | mysql | `2.4.2@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testDefaultValues()` | mysql | `2.4.3@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php) | `testNullableFlags()` | oracle | `2.4.5@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php) | `testExplicitDefaultMetadata()` | oracle | `adapter.metadata.oracle-explicit-default@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testOriginalFieldStructure()` | sqlserver | `2.4.9@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | sqlserver | `2.4.10@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testQualifiedSchemaTableNameVariants()` | sqlserver | `adapter.metadata.sqlsrv.qualified-table-name-variants@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testDefaultSchemaSameNameTable()` | sqlserver | `2.4.11@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/SqlServerMetadataTest.php) | `testUnknownTableReturnsNoFields()` | sqlserver | `adapter.metadata.sqlserver.unknown-table@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | mysql、oracle | `adapter.metadata.qualified-schema@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/SchemaMetadataTest.php) | `testDefaultSchemaSameNameTable()` | mysql、oracle | `adapter.metadata.current-schema@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/MySqlMetadataTest.php) | `testPrimaryAndAutoIncrementFlags()` | mysql | `2.4.4@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php) | `testPrimaryKeyFlags()` | oracle | `2.4.6@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php) | `testSequenceInsertIdIsString()` | oracle | `2.4.8@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/OracleSequenceReturnTest.php) | `testReadCurrvalFailureAfterSuccessfulInsert()` | oracle | `adapter.key.oracle-currval-failure@thinkorm4` | 验收 |
-| `metadata-primary-key/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php) | `testPrimaryMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata` | 验收 |
-| `metadata-primary-key/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php) | `testIdentityMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testNullableFlags()` | mysql | `2.4.2@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testDefaultValues()` | mysql | `2.4.3@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php) | `testNullableFlags()` | oracle | `2.4.5@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php) | `testExplicitDefaultMetadata()` | oracle | `adapter.metadata.oracle-explicit-default@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testOriginalFieldStructure()` | sqlserver | `2.4.9@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | sqlserver | `2.4.10@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testQualifiedSchemaTableNameVariants()` | sqlserver | `adapter.metadata.sqlsrv.qualified-table-name-variants@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testDefaultSchemaSameNameTable()` | sqlserver | `2.4.11@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerMetadataTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerMetadataTest.php) | `testUnknownTableReturnsNoFields()` | sqlserver | `adapter.metadata.sqlserver.unknown-table@thinkorm4` | 验收 |
+| `metadata-primary-key/shared/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/shared/SchemaMetadataTest.php) | `testQualifiedSchemaSameNameTables()` | mysql、oracle | `adapter.metadata.qualified-schema@thinkorm4` | 验收 |
+| `metadata-primary-key/shared/` | [SchemaMetadataTest.php](tests/thinkorm4/metadata-primary-key/shared/SchemaMetadataTest.php) | `testDefaultSchemaSameNameTable()` | mysql、oracle | `adapter.metadata.current-schema@thinkorm4` | 验收 |
+| `metadata-primary-key/mysql/` | [MySqlMetadataTest.php](tests/thinkorm4/metadata-primary-key/mysql/MySqlMetadataTest.php) | `testPrimaryAndAutoIncrementFlags()` | mysql | `2.4.4@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleMetadataTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleMetadataTest.php) | `testPrimaryKeyFlags()` | oracle | `2.4.6@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php) | `testSequenceInsertIdIsString()` | oracle | `2.4.8@thinkorm4` | 验收 |
+| `metadata-primary-key/oracle/` | [OracleSequenceReturnTest.php](tests/thinkorm4/metadata-primary-key/oracle/OracleSequenceReturnTest.php) | `testReadCurrvalFailureAfterSuccessfulInsert()` | oracle | `adapter.key.oracle-currval-failure@thinkorm4` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php) | `testPrimaryMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata` | 验收 |
+| `metadata-primary-key/sqlserver/` | [SqlServerColumnMetadataAdapterTest.php](tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php) | `testIdentityMetadata()` | sqlserver | `thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata` | 验收 |
 
 ## 事务与数据类型
 

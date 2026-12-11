@@ -147,6 +147,8 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --class
 
 本框架用例位于 `tests/thinkorm4/`。五个适配目录仅保留项目适配断言；原框架功能回归位于 `framework-regression/{mysql,oracle,sqlserver,shared}/`；存储程序、结果集与兼容边界位于 `non-requirement/`。混合项目类按测试方法拆分为独立类；方法体与断言未改写。37 个上游来源文件完整迁入 MySQL 回归目录，保持原样。
 
+`sql-generation-execution/` 和 `metadata-primary-key/` 的单模式用例分别放在 `mysql/`、`oracle/` 或 `sqlserver/` 下；覆盖多个模式的用例放在 `shared/` 下，实际覆盖哪些模式以[用例索引](PLAN-INDEX.md)为准。框架接入和连接与会话继续按功能组织。
+
 `--group adapter-points`、`framework-regression`、`non-requirement` 按物理分类筛选；`core`、`core-modes-reference`、`stored-programs` 仍兼容原分组。用例编号和验收范围不变，原类名和方法名仍可作为命令行筛选条件。
 
 自编测试的文件名与类名一致。单模式测试用 `MySql`、`Oracle` 或 `SqlServer` 作前缀，覆盖多种模式的共用测试按功能命名；仅在需要区分适配专项或边界时使用 `Adapter` 或 `Boundary`。查找测试时以 [用例索引](PLAN-INDEX.md) 中的现行名称为准，上游原样测试保留原名。

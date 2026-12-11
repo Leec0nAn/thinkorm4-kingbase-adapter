@@ -8,8 +8,8 @@
 
 ```bash
 composer create-project \
-  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/test-v1.0.0/packages.json \
-  kingbase/thinkorm4-kingbase-test thinkorm4-kingbase-test 1.0.0
+  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/test-v1.0.1/packages.json \
+  kingbase/thinkorm4-kingbase-test thinkorm4-kingbase-test 1.0.1
 ```
 
 Composer 会在新目录中安装原版 ThinkORM `4.0.51` 和独立适配包 `1.0.0`。不需要另行下载框架源码或手动切换分支。
@@ -27,4 +27,4 @@ composer test
 
 `list-cases` 不连接数据库，`test` 执行三种模式的交付用例。结果写入 `kingbase-test-suite/results/`。
 
-`1.0.0` 的测试用例来自 [ThinkORM 4 交付测试提交 c021f10](https://github.com/Leec0nAn/think-orm-kingbase/commit/c021f10b7a368bb1e9478e99d17d72b9b2190855)，只调整了安装和加载方式。
+`1.0.1` 在 `1.0.0` 基础上将「SQL 生成与执行」和「元数据与主键」按数据库模式整理，保留原有用例编号和验证内容。按类名、方法或编号查找时，请使用[用例索引](kingbase-test-suite/PLAN-INDEX.md)。

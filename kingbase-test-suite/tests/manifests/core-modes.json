@@ -1803,7 +1803,7 @@
       "package_group": "framework-regression"
     },
     {
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "method": "testGetFields",
@@ -1827,14 +1827,14 @@
       "state": "NOT_RUN",
       "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
       "id": "thinkorm4.sqlserver.SqlServerCoreTest::testGetFields",
-      "sha256": "9445809881e1b4800cbc553778f2c0e1a0e0fc9d015ebd9928a74aa6ee39cc23",
+      "sha256": "8d964a354f34bc05bece66a6efe7388b034a87e1ab7a6e78a9856b1db7b786bc",
       "legacy_file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
       "package_group": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreAdapterTest"
     },
     {
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "method": "testDefaultMetadata",
@@ -1858,14 +1858,14 @@
       "state": "NOT_RUN",
       "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
       "id": "thinkorm4.sqlserver.SqlServerCoreTest::testDefaultMetadata",
-      "sha256": "9445809881e1b4800cbc553778f2c0e1a0e0fc9d015ebd9928a74aa6ee39cc23",
+      "sha256": "8d964a354f34bc05bece66a6efe7388b034a87e1ab7a6e78a9856b1db7b786bc",
       "legacy_file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
       "package_group": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreAdapterTest"
     },
     {
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "method": "testPrimaryMetadata",
@@ -1889,14 +1889,14 @@
       "state": "NOT_RUN",
       "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
       "id": "thinkorm4.sqlserver.SqlServerCoreTest::testPrimaryMetadata",
-      "sha256": "9445809881e1b4800cbc553778f2c0e1a0e0fc9d015ebd9928a74aa6ee39cc23",
+      "sha256": "8d964a354f34bc05bece66a6efe7388b034a87e1ab7a6e78a9856b1db7b786bc",
       "legacy_file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
       "package_group": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreAdapterTest"
     },
     {
-      "file": "tests/thinkorm4/metadata-primary-key/SqlServerColumnMetadataAdapterTest.php",
+      "file": "tests/thinkorm4/metadata-primary-key/sqlserver/SqlServerColumnMetadataAdapterTest.php",
       "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerColumnMetadataAdapterTest",
       "method": "testIdentityMetadata",
@@ -1920,7 +1920,7 @@
       "state": "NOT_RUN",
       "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
       "id": "thinkorm4.sqlserver.SqlServerCoreTest::testIdentityMetadata",
-      "sha256": "9445809881e1b4800cbc553778f2c0e1a0e0fc9d015ebd9928a74aa6ee39cc23",
+      "sha256": "8d964a354f34bc05bece66a6efe7388b034a87e1ab7a6e78a9856b1db7b786bc",
       "legacy_file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerCoreTest.php",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\SqlServer\\SqlServerCoreTest",
       "package_group": "adapter-points",
@@ -3885,7 +3885,7 @@
       "title": "小写带引号字段及主键的Model读取与更新",
       "source_references": [
         {
-          "file": "tests/thinkorm4/sql-generation-execution/OracleModelFieldNameTest.php",
+          "file": "tests/thinkorm4/sql-generation-execution/oracle/OracleModelFieldNameTest.php",
           "method": "testModelUpdateWithDsnUpperNamesOff",
           "note": "参考DSN关闭列名大写后的Model读取与更新场景，另按参数矩阵复测；不声称完整复刻来源方法。"
         }
