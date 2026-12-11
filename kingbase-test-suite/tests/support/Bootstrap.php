@@ -100,6 +100,7 @@ class Bootstrap
             'thinkorm' => dirname(self::root()),
             'deps' => dirname(self::root()) . '/vendor',
         );
+        $autoDeps = true;
         $file = self::root() . '/config/source-paths.json';
         if (is_file($file) || is_link($file)) {
             if (!is_readable($file)) throw new EnvironmentException('Cannot read source paths: ' . $file);
@@ -109,13 +110,96 @@ class Bootstrap
                 if (!isset($paths[$key]) || !is_string($path) || $path === '') {
                     throw new EnvironmentException('Invalid source path: ' . $key);
                 }
+                if ($key === 'deps') {
+                    if ($path === 'auto') continue;
+                    $autoDeps = false;
+                }
                 $paths[$key] = $path[0] === '/' ? $path : self::root() . '/' . $path;
             }
         }
         // 三组对照的原框架分支只加载干净基线；默认测试仍使用正式适配工程。
         if (self::sourceVariant()==='original') $paths['thinkorm']=self::root().'/baselines/upstream/thinkorm4';
+        elseif ($autoDeps) {
+            $parentVendor = dirname(dirname(self::root())) . '/vendor';
+            if (is_dir($parentVendor . '/topthink/think-orm')) {
+                $paths['parent_orm_deps'] = $parentVendor;
+            }
+        }
         return $paths;
     }
+
+    private static function installedOrmVersion($vendor)
+    {
+        $file = $vendor . '/composer/installed.json';
+        if (!is_readable($file)) return null;
+        $installed = json_decode(file_get_contents($file), true);
+        foreach ($installed['packages'] ?? array() as $package) {
+            if (($package['name'] ?? null) === 'topthink/think-orm' && is_string($package['version'] ?? null)) {
+                return ltrim($package['version'], 'vV');
+            }
+        }
+        return null;
+    }
+
+    private static function registerOrmClasses($ormSource, $deps, array $adapterClasses = array())
+    {
+        $maps = array(
+            'think\\' => array($ormSource . '/src', $deps . '/topthink/think-helper/src', $deps . '/topthink/think-validate/src', $deps . '/topthink/think-container/src'),
+            'Psr\\Log\\' => array($deps . '/psr/log/src'),
+            'Psr\\SimpleCache\\' => array($deps . '/psr/simple-cache/src'),
+            'Psr\\Container\\' => array($deps . '/psr/container/src'),
+        );
+        spl_autoload_register(function ($class) use ($maps, $adapterClasses) {
+            if (isset($adapterClasses[$class])) {
+                require_once $adapterClasses[$class];
+                return;
+            }
+            foreach ($maps as $prefix => $dirs) {
+                if (strpos($class, $prefix) !== 0) continue;
+                foreach ($dirs as $dir) {
+                    $file = $dir . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+                    if (is_file($file)) { require_once $file; return; }
+                }
+            }
+        }, true, true);
+    }
+
+    private static function loadParentThinkOrm($parentVendor, $testVendor)
+    {
+        $version = self::installedOrmVersion($parentVendor);
+        $expected = self::installedOrmVersion($testVendor);
+        if ($expected === null || $version !== $expected) {
+            throw new EnvironmentException('Parent project ThinkORM version (' . ($version ?? 'unknown') . ') does not match this test package (' . ($expected ?? 'not installed') . '). Set deps to ../vendor in config/source-paths.json to use the standalone test dependencies.');
+        }
+        $orm = $parentVendor . '/topthink/think-orm';
+        $helpers = array(
+            $parentVendor . '/topthink/think-helper/src/helper.php',
+            $parentVendor . '/topthink/think-validate/src/helper.php',
+            $orm . '/src/helper.php',
+            $orm . '/stubs/load_stubs.php',
+        );
+        foreach (array_merge(array($orm . '/src/Model.php'), $helpers) as $file) {
+            if (!is_readable($file)) throw new EnvironmentException('Incomplete parent ThinkORM dependencies: ' . $file);
+        }
+
+        // Do not boot the parent application or load its Composer autoload.files.
+        // Only the adapter comes from the test project's vendor directory.
+        $testVendor = realpath($testVendor);
+        if ($testVendor === false || !is_readable($testVendor . '/composer/autoload_classmap.php')) {
+            throw new EnvironmentException('Run Composer install to install the test adapter');
+        }
+        $adapterRoot = $testVendor . '/kingbase/thinkorm4-kingbase/src/';
+        $classMap = require $testVendor . '/composer/autoload_classmap.php';
+        $adapterClasses = array_filter($classMap, function ($file) use ($adapterRoot) {
+            return strpos($file, $adapterRoot) === 0;
+        });
+        if (!isset($adapterClasses['think\\db\\connector\\Kingbase'])) {
+            throw new EnvironmentException('The test adapter is missing from the Composer class map');
+        }
+        self::registerOrmClasses($orm, $parentVendor, $adapterClasses);
+        foreach ($helpers as $file) require_once $file;
+    }
+
     public static function loadFramework($framework)
     {
         if (self::$loaded && self::$loaded !== $framework) throw new \RuntimeException('Each framework must run in its own PHP process');
@@ -145,27 +229,20 @@ class Bootstrap
         } elseif ($framework === 'thinkorm4') {
             if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 0) throw new EnvironmentException('ThinkORM 4 requires the PHP8.0 test runtime');
             if (self::sourceVariant() === 'adapted') {
-                $autoload = $paths['deps'] . '/autoload.php';
-                if (!is_readable($autoload)) {
-                    throw new EnvironmentException('Run composer install in the test project to load ThinkORM and the Kingbase adapter');
+                if (isset($paths['parent_orm_deps'])) {
+                    self::loadParentThinkOrm($paths['parent_orm_deps'], $paths['deps']);
+                } else {
+                    $autoload = $paths['deps'] . '/autoload.php';
+                    if (!is_readable($autoload)) {
+                        throw new EnvironmentException('Run composer install in the test project to load ThinkORM and the Kingbase adapter');
+                    }
+                    require_once $autoload;
                 }
-                require_once $autoload;
                 require_once __DIR__ . '/OrmFixtureModel.php';
                 self::$loaded = $framework;
                 return;
             }
-            spl_autoload_register(function ($class) use ($paths) {
-                $deps = $paths['deps'];
-                $maps = array('think\\' => array($paths['thinkorm'] . '/src', $deps . '/topthink/think-helper/src', $deps . '/topthink/think-validate/src', $deps . '/topthink/think-container/src'),
-                    'Psr\\Log\\' => array($deps . '/psr/log/src'), 'Psr\\SimpleCache\\' => array($deps . '/psr/simple-cache/src'), 'Psr\\Container\\' => array($deps . '/psr/container/src'));
-                foreach ($maps as $prefix => $dirs) {
-                    if (strpos($class, $prefix) !== 0) continue;
-                    foreach ($dirs as $dir) {
-                        $file = $dir . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
-                        if (is_file($file)) { require_once $file; return; }
-                    }
-                }
-            }, true, true);
+            self::registerOrmClasses($paths['thinkorm'], $paths['deps']);
             if (!is_file($paths['deps'] . '/topthink/think-helper/src/helper.php')) {
                 throw new EnvironmentException('Install the framework Composer dependencies or set deps in config/source-paths.json');
             }

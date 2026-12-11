@@ -4,15 +4,15 @@
 
 ## 创建测试工程
 
-用已启用 PDO_KDB 的 PHP 8.0 NTS 和 Composer 2.11 执行：
+在已有项目的根目录，或用于独立测试的目录中，用已启用 PDO_KDB 的 PHP 8.0 NTS 和 Composer 2.11 执行：
 
 ```bash
 composer create-project \
-  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/test-v1.0.1/packages.json \
-  kingbase/thinkorm4-kingbase-test thinkorm4-kingbase-test 1.0.1
+  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/test-v1.0.2/packages.json \
+  kingbase/thinkorm4-kingbase-test thinkorm4-kingbase-test 1.0.2
 ```
 
-Composer 会在新目录中安装原版 ThinkORM `4.0.51` 和独立适配包 `1.0.0`。不需要另行下载框架源码或手动切换分支。
+测试工程默认检查上一级项目的 `vendor/`。如果它已安装与测试包锁定版本一致的 ThinkORM，测试会使用该项目的 ORM，不用配置源码路径。找不到上一级的 ORM 时，使用 Composer 安装到测试工程中的依赖。
 
 ## 配置并运行
 
@@ -27,4 +27,4 @@ composer test
 
 `list-cases` 不连接数据库，`test` 执行三种模式的交付用例。结果写入 `kingbase-test-suite/results/`。
 
-`1.0.1` 在 `1.0.0` 基础上将「SQL 生成与执行」和「元数据与主键」按数据库模式整理，保留原有用例编号和验证内容。按类名、方法或编号查找时，请使用[用例索引](kingbase-test-suite/PLAN-INDEX.md)。
+按类名、方法或编号查找用例时，请使用[用例索引](kingbase-test-suite/PLAN-INDEX.md)。

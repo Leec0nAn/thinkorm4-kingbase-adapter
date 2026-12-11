@@ -89,7 +89,9 @@ curl -fL https://phar.phpunit.de/phpunit-9.6.34.phar \
 
 ## 配置测试工程
 
-创建独立工程时 Composer 已经安装了依赖。如果从测试分支开发用例，在工程根目录执行 `composer install`。依赖使用默认的 `vendor/` 目录时，不需要修改 `config/source-paths.json`。
+创建独立工程时 Composer 已安装依赖。在已有项目根目录安装测试工程后，测试默认使用上一级项目中与本测试包版本匹配的 ThinkORM，无需修改 `config/source-paths.json`。测试不会启动上一级应用，也不读取它的数据库配置。
+
+没有找到上一级项目的 ThinkORM 时，测试使用本工程的依赖。如果上一级项目的 ThinkORM 版本不同，测试会提示；如需强制使用本工程的依赖，将 `deps` 设为 `../vendor`。
 
 直接编辑 `config/local.jsonc`，不用复制或改名。在 `targets` 下分别为 `kingbase_mysql`、`kingbase_oracle`、`kingbase_sqlserver` 填写 `hostname`（主机）、`hostport`（端口）、`database`（库名）、`username`（账号）和 `password`（密码）。执行全部交付用例前，启动这三套测试实例并确认端口可连接。
 
@@ -155,6 +157,6 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --class
 
 新增场景时，在对应的测试类中直接定义公开的测试方法。多个模式重复的建表、清理登记和核对步骤可放进 `tests/support/` 的抽象基类或辅助类；不同模式的 SQL、所测框架接口和预期结果保留在对应测试中。辅助代码不登记为用例。
 
-`tests/support/`、`fixtures/` 和清单提供运行辅助。原版 ThinkORM 和正式适配代码由工程根目录的 Composer 自动加载。
+`tests/support/`、`fixtures/` 和清单提供运行辅助。ThinkORM 来源按上述规则选择；金仓连接器始终来自独立测试工程的 Composer 依赖。
 
 不要将填写后的数据库连接信息、个人绝对路径、运行时文件、测试结果、数据库数据或驱动安装包提交到 Git。
