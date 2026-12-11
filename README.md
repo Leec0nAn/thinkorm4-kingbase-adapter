@@ -8,7 +8,7 @@
 
 ```bash
 composer config repositories.kingbase-adapter vcs https://github.com/Leec0nAn/thinkorm4-kingbase-adapter.git
-composer require 'kingbase/thinkorm4-kingbase:^0.1'
+composer require 'kingbase/thinkorm4-kingbase:^1.0'
 ```
 
 Packagist 收录后，只需执行上面的 `composer require`，不必配置仓库来源。不需要手工克隆仓库、切换 ORM 分支或修改 `vendor/` 文件。
@@ -40,7 +40,7 @@ $row = \think\facade\Db::connect('kingbase')->table('demo_user')->find();
 
 ## 版本验证与来源
 
-`v0.1.0` 的 12 个金仓适配文件来自 [适配分支提交 c936ba1](https://github.com/Leec0nAn/think-orm-kingbase/commit/c936ba10dac760aac0e2707d7b30dff4107736e8)。已在 PHP 8.0.30、ThinkPHP 8.1.4、原版 ThinkORM 4.0.51 的组合中验证独立安装和三种兼容模式的基本读写；应用原有连接无需改动。
+`v1.0.0` 的 12 个金仓适配文件来自 [适配分支提交 c936ba1](https://github.com/Leec0nAn/think-orm-kingbase/commit/c936ba10dac760aac0e2707d7b30dff4107736e8)，与 `v0.1.0` 的适配源码一致。已在 PHP 8.0.30、ThinkPHP 8.1.4、原版 ThinkORM 4.0.51 的组合中验证独立安装和三种兼容模式的基本读写；应用原有连接无需改动。
 
 ## 卸载
 
