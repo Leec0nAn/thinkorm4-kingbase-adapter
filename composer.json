@@ -1,0 +1,28 @@
+{
+    "name": "kingbase/thinkorm4-kingbase-test",
+    "description": "KingbaseES integration test project for ThinkORM 4",
+    "type": "project",
+    "license": "Apache-2.0",
+    "repositories": {
+        "kingbase-adapter": {
+            "type": "vcs",
+            "url": "https://github.com/Leec0nAn/thinkorm4-kingbase-adapter.git"
+        }
+    },
+    "require": {
+        "php": "~8.0.0",
+        "kingbase/thinkorm4-kingbase": "1.0.0",
+        "topthink/think-orm": "4.0.51"
+    },
+    "scripts": {
+        "list-cases": "php kingbase-test-suite/runners/run_phpunit.php --list --delivery --framework thinkorm4",
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "php kingbase-test-suite/runners/run_delivery_matrix.php"
+        ]
+    },
+    "scripts-descriptions": {
+        "list-cases": "List delivery cases without connecting to a database.",
+        "test": "Run delivery tests against dedicated databases in all three KingbaseES modes."
+    }
+}

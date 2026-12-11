@@ -1,0 +1,18 @@
+{
+    "packages": {
+        "kingbase/thinkorm4-kingbase-test": {
+            "1.0.0": {
+                "name": "kingbase/thinkorm4-kingbase-test",
+                "version": "1.0.0",
+                "type": "project",
+                "require": {
+                    "php": "~8.0.0"
+                },
+                "dist": {
+                    "type": "zip",
+                    "url": "https://codeload.github.com/Leec0nAn/thinkorm4-kingbase-adapter/zip/refs/tags/test-v1.0.0"
+                }
+            }
+        }
+    }
+}
