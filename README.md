@@ -27,8 +27,8 @@ tar -xf "/驱动包目录/KingbaseES_V9_X64_Linux_PHP_NTS_8.0.tar" \
 
 php8.0 -d "extension=$kingbase_driver_dir/pdo_kdb.so" \
   /tmp/kingbase-composer-2.11.3.phar create-project \
-  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/test-v1.0.2/packages.json \
-  kingbase/thinkorm4-kingbase-test thinkorm4-kingbase-test 1.0.2
+  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/test-v1.0.3/packages.json \
+  kingbase/thinkorm4-kingbase-test thinkorm4-kingbase-test 1.0.3
 
 cd thinkorm4-kingbase-test
 mkdir -p kingbase-test-suite/runtime/installed/php80
