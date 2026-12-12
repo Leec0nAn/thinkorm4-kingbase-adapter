@@ -15,14 +15,12 @@
         "topthink/think-orm": "4.0.51"
     },
     "scripts": {
-        "list-cases": "php kingbase-test-suite/runners/run_phpunit.php --list --delivery --framework thinkorm4",
         "test": [
             "Composer\\Config::disableProcessTimeout",
             "php kingbase-test-suite/runners/run_delivery_matrix.php"
         ]
     },
     "scripts-descriptions": {
-        "list-cases": "List delivery cases without connecting to a database.",
         "test": "Run delivery tests against dedicated databases in all three KingbaseES modes."
     }
 }
