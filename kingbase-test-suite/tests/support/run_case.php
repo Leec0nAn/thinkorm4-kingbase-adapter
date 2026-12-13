@@ -10,7 +10,7 @@ use KingbaseTestSuite\Support\PhpUnitScenarioTest;
 ini_set('display_errors', '0');
 ini_set('zend.exception_ignore_args', '1');
 $options = getopt('', array('file:', 'class:', 'method:', 'framework:', 'mode:', 'backend:', 'report:',
-    'keep-objects', 'oracle-pdo-case:', 'acceptance-selection:'));
+    'keep-objects', 'oracle-pdo-case:', 'acceptance-selection:', 'delivery'));
 foreach (array('file', 'class', 'method', 'framework', 'mode', 'backend', 'report') as $key) {
     if (!isset($options[$key]) || !is_string($options[$key]) || $options[$key] === '') {
         fwrite(STDERR, 'Missing --' . $key . PHP_EOL);

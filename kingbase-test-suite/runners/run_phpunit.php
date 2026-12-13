@@ -330,10 +330,14 @@ function suiteRun($root, array $rows, array $options)
                 if (isset($row['acceptance_selection'])) {
                     $command[] = '--acceptance-selection=' . json_encode($row['acceptance_selection']);
                 }
-                if ($framework === 'thinkorm4' && $mode === 'oracle' && $backend === 'kingbase'
-                    && $row['group'] === 'core-modes-reference') {
-                    // 大写业务用例要求 PDO 返回大写字段；其余用例按对象的实际列名返回。
-                    $command[] = '--oracle-pdo-case=' . (isset($row['oracle_pdo_case']) ? $row['oracle_pdo_case'] : 'natural');
+                if ($framework === 'thinkorm4' && $mode === 'oracle' && $backend === 'kingbase') {
+                    if (isset($options['delivery'])) {
+                        $command[] = '--delivery';
+                    }
+                    if ($row['group'] === 'core-modes-reference') {
+                        // 大写业务用例要求 PDO 返回大写字段；其余用例按对象的实际列名返回。
+                        $command[] = '--oracle-pdo-case=' . (isset($row['oracle_pdo_case']) ? $row['oracle_pdo_case'] : 'natural');
+                    }
                 }
                 if (isset($options['keep-objects'])) $command[] = '--keep-objects';
             }

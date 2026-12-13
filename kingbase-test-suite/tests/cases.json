@@ -2113,7 +2113,7 @@
       "execution": "integration",
       "title": "Oracle非空标记读取",
       "section": "元数据与主键",
-      "sha256": "40e806b5c60e556907bfe66355a4ac8d64c671e4bad41d77a959b7448914d3d4",
+      "sha256": "345fabb47c23bcb87876ce32165dd175126c5b96ada9a67cd20b09a8af1fd139",
       "original_id": "2.4.5",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
@@ -2136,9 +2136,9 @@
       "group": "adapter-points",
       "kind": "supplemental",
       "execution": "integration",
-      "title": "Oracle主键标记读取",
+      "title": "Oracle 带引号的小写列字段名、类型、可空及主键标记读取",
       "section": "元数据与主键",
-      "sha256": "40e806b5c60e556907bfe66355a4ac8d64c671e4bad41d77a959b7448914d3d4",
+      "sha256": "345fabb47c23bcb87876ce32165dd175126c5b96ada9a67cd20b09a8af1fd139",
       "original_id": "2.4.6",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
@@ -13174,6 +13174,7 @@
         "ThinkORM 4"
       ],
       "modes": [
+        "MySQL",
         "Oracle",
         "SQL Server"
       ],
@@ -13182,7 +13183,7 @@
       "execution": "integration",
       "title": "游标逐行读取带条件和排序的记录",
       "section": "SQL生成与执行",
-      "sha256": "54d6dc652f7a47a9646c3716f0bec0cec5f74b382dd7122b9d765bb2db90ddcc",
+      "sha256": "b658478e95fad2192ac59ecc5b48d60453ab36694ecc3c7006315148ecf57d58",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/sql-generation-execution/ModeCursorReadTest.php",
@@ -13200,6 +13201,7 @@
         "ThinkORM 4"
       ],
       "modes": [
+        "MySQL",
         "Oracle",
         "SQL Server"
       ],
@@ -13208,7 +13210,7 @@
       "execution": "integration",
       "title": "提前结束游标后继续查询",
       "section": "SQL生成与执行",
-      "sha256": "54d6dc652f7a47a9646c3716f0bec0cec5f74b382dd7122b9d765bb2db90ddcc",
+      "sha256": "b658478e95fad2192ac59ecc5b48d60453ab36694ecc3c7006315148ecf57d58",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/sql-generation-execution/ModeCursorReadTest.php",
@@ -13259,7 +13261,7 @@
       "execution": "integration",
       "title": "Oracle 字段显式数值与字符默认值",
       "section": "元数据与主键",
-      "sha256": "40e806b5c60e556907bfe66355a4ac8d64c671e4bad41d77a959b7448914d3d4",
+      "sha256": "345fabb47c23bcb87876ce32165dd175126c5b96ada9a67cd20b09a8af1fd139",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/OracleMetadataTest.php",
@@ -13389,7 +13391,7 @@
       "execution": "integration",
       "title": "按确定顺序核对偏移和分页命中记录",
       "section": "SQL生成与执行",
-      "sha256": "21d50650f673602de15ff3d0def5ddd627d0b43b56d740be74ffcf01b7c5e698",
+      "sha256": "8f8050e5aeb3d98e198fbe187b59b6bfd81b7407c6173d36e766471b7ded3d94",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/sql-generation-execution/MysqlQueryRegressionTest.php",
@@ -13415,7 +13417,7 @@
       "execution": "integration",
       "title": "合并查询包含两段记录",
       "section": "SQL生成与执行",
-      "sha256": "21d50650f673602de15ff3d0def5ddd627d0b43b56d740be74ffcf01b7c5e698",
+      "sha256": "8f8050e5aeb3d98e198fbe187b59b6bfd81b7407c6173d36e766471b7ded3d94",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/sql-generation-execution/MysqlQueryRegressionTest.php",
@@ -13441,13 +13443,60 @@
       "execution": "integration",
       "title": "批量新增逐行核对写入数据",
       "section": "SQL生成与执行",
-      "sha256": "21d50650f673602de15ff3d0def5ddd627d0b43b56d740be74ffcf01b7c5e698",
+      "sha256": "8f8050e5aeb3d98e198fbe187b59b6bfd81b7407c6173d36e766471b7ded3d94",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/sql-generation-execution/MysqlQueryRegressionTest.php",
       "legacy_class": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlQueryRegressionTest",
       "package_group": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MysqlQueryRegressionTest"
+    },
+    {
+      "id": "regression.mysql.outer-join-unmatched-rows@thinkorm4",
+      "logical_id": "regression.mysql.outer-join-unmatched-rows",
+      "file": "tests/thinkorm4/framework-regression/mysql/MySqlQueryRegressionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\FrameworkRegression\\MySqlQueryRegressionTest",
+      "method": "testOuterJoinsRetainUnmatchedRows",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "左右外连接保留未匹配记录",
+      "section": "SQL生成与执行",
+      "sha256": "8f8050e5aeb3d98e198fbe187b59b6bfd81b7407c6173d36e766471b7ded3d94",
+      "original_id": null,
+      "source_references": [],
+      "package_group": "framework-regression"
+    },
+    {
+      "id": "regression.oracle.column-values-and-indexed-rows@thinkorm4",
+      "logical_id": "regression.oracle.column-values-and-indexed-rows",
+      "file": "tests/thinkorm4/framework-regression/oracle/OracleQueryExpressionTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\OracleQueryExpressionTest",
+      "method": "testColumnReadsValuesAndIndexedRows",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "Oracle"
+      ],
+      "group": "framework-regression",
+      "kind": "core",
+      "execution": "integration",
+      "title": "读取单列列表和按主键索引的多列记录",
+      "section": "SQL生成与执行",
+      "sha256": "7dc133fcda8d525331bc9c4c77de599fcf602ac27c2c5c555355389b20215cba",
+      "original_id": null,
+      "source_references": [],
+      "legacy_class": "KingbaseTestSuite\\ThinkORM4\\CoreModes\\Oracle\\QueryExpressionTest",
+      "package_group": "framework-regression"
     },
     {
       "id": "regression.oracle.union-both-queries@thinkorm4",
