@@ -20,6 +20,8 @@ trait KingbaseConnection
 {
     use KingbaseMetadata;
     use KingbaseResult;
+    use KingbaseWriteSafety;
+    use KingbaseQueryCache;
 
     /**
      * 已完成初始化的 PDO 对象，按对象哈希去重。

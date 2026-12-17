@@ -78,6 +78,8 @@ $connection->transaction(static function () use ($connection) {
 
 ## 版本验证与来源
 
+`v1.0.2` 修复批量写入字段对齐、空条件更新与删除、NULL 参数处理、乐观锁冲突、SQL 生成与分页及查询缓存问题，已通过三种兼容模式的回归测试。
+
 `v1.0.1` 同步[适配分支的六项修复](https://github.com/Leec0nAn/think-orm-kingbase/commit/db12ac6694f1f77f6c022d369f7043808a3248ef)：表定位和字段元数据、位串绑定、BLOB SQL 预览、连接初始化校验，以及 Oracle 批量写入的列名对齐。
 
 `v1.0.0` 的 12 个金仓适配文件来自 [适配分支提交 c936ba1](https://github.com/Leec0nAn/think-orm-kingbase/commit/c936ba10dac760aac0e2707d7b30dff4107736e8)，与 `v0.1.0` 的适配源码一致。已在 PHP 8.0.30、ThinkPHP 8.1.4、原版 ThinkORM 4.0.51 的组合中验证独立安装和三种兼容模式的基本读写；应用原有连接无需改动。

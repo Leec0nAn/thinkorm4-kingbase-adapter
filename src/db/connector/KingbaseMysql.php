@@ -87,9 +87,10 @@ SQL;
             $value = is_array($val) ? $val[0] : $val;
             $type = is_array($val) ? $val[1] : self::PARAM_STR;
 
-            if (PDO::PARAM_LOB == $type) {
+            if ($this->isKingbaseNullBinding($val)) {
+                $value = 'NULL';
+            } elseif (PDO::PARAM_LOB == $type) {
                 $value = match (true) {
-                    null === $value => 'NULL',
                     is_string($value) => "X'" . bin2hex($value) . "'",
                     default => null,
                 };
