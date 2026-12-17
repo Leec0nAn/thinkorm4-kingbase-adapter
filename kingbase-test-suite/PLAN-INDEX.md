@@ -1,26 +1,18 @@
-# ThinkORM 4 测试方案用例索引
+# ThinkORM 4 金仓测试用例索引
 
-按测试功能列出用例包、方法、适用模式和运行编号。
-本文件中的源码链接和运行命令均相对于本分支的 `kingbase-test-suite/`。
+先按[测试工程说明](README.md)配置环境。按用例编号、模式或测试类定位用例，表中的文件路径相对于 `kingbase-test-suite/`。
 
-先按 [测试环境说明](README.md) 配置，再从下表选择模式和用例编号。以下两条命令是可直接运行的示例。
-「验收」使用 `--delivery`；「单项运行」不带 `--delivery`，不会计入默认验收。
-单项运行包含基础类型的独立验证或兼容性限制复现；出现限制或失败时请以日志和实际数据为准。
+## 用例分类
 
-```bash
-php runners/run_phpunit.php --run --delivery --framework thinkorm4 --mode mysql --case 'adapter.entry.component-selection@thinkorm4'
-php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 'coverage.basic-types.sqlserver.datetimeoffset@thinkorm4'
-```
+- 适配专项：五大功能模块中针对金仓适配点的验证。
+- 原框架功能回归：`framework-regression/`，验证原有功能。
+- 非需求验证：`non-requirement/`，验证存储程序、结果集和兼容边界。
 
-模式使用 `mysql`、`oracle` 或 `sqlserver`。
+在 `sql-generation-execution/`、`metadata-primary-key/` 和原框架回归包中，单模式用例文件放在对应的 `mysql/`、`oracle/` 或 `sqlserver/` 目录，覆盖多个模式的文件放在 `shared/`。每条用例的适用范围见表中的「模式」。
 
-## 物理用例包与筛选
+## 运行范围
 
-五个功能目录只放适配断言；`framework-regression/{mysql,oracle,sqlserver,shared}/` 放原框架功能回归；`non-requirement/` 放存储程序、结果集与兼容边界。混合项目类已拆成独立可运行类。37 个上游来源文件整体归入 MySQL 回归包，内容、命名空间与断言保持原样。
-
-`sql-generation-execution/` 和 `metadata-primary-key/` 按模式分包；`shared/` 表示覆盖多个模式，不必然覆盖三种，具体以表中的「模式」为准。
-
-`--group adapter-points`、`framework-regression`、`non-requirement` 按实际包筛选；`core`、`core-modes-reference`、`stored-programs` 保留原运行分组。默认执行范围以 [验收清单](tests/manifests/acceptance-scope.json) 为准。被共用连接用例或合并用例覆盖的旧编号仍可定位，不重复执行。
+默认交付用例以[验收清单](tests/manifests/acceptance-scope.json)为准。运行指定用例时，使用测试工程说明中的命令，并替换模式和用例编号；运行清单外的单项验证时，省略 `--delivery`。
 
 ## 框架接入
 
@@ -53,6 +45,13 @@ php runners/run_phpunit.php --run --framework thinkorm4 --mode sqlserver --case 
 
 | 用例包 | 测试类文件 | 方法 | 模式 | 用例编号 | 运行方式 |
 | --- | --- | --- | --- | --- | --- |
+| `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testEmptyWriteConditionsAreRejected()` | mysql、oracle、sqlserver | `adapter.sql.empty-write-conditions@thinkorm4` | 验收 |
+| `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testNullBindingsPreserveSqlNull()` | mysql、oracle、sqlserver | `adapter.sql.null-bindings@thinkorm4` | 验收 |
+| `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testSqlTemplateTokensRemainLiteral()` | mysql、oracle、sqlserver | `adapter.sql.template-literals@thinkorm4` | 验收 |
+| `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testSingleRowReadsPreserveOffset()` | mysql、oracle、sqlserver | `adapter.sql.single-row-offset@thinkorm4` | 验收 |
+| `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testQueryCacheSeparatesBindingsAndResultShapes()` | mysql、oracle、sqlserver | `adapter.sql.cache-bind-result-shape@thinkorm4` | 验收 |
+| `sql-generation-execution/shared/` | [BusinessSafetyTest.php](tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php) | `testOptimisticLockRejectsStaleUpdates()` | mysql、oracle、sqlserver | `adapter.sql.optimistic-lock-conflict@thinkorm4` | 验收 |
+| `sql-generation-execution/sqlserver/` | [SqlServerProjectionOrderTest.php](tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php) | `testOrderByUnselectedField()` | sqlserver | `adapter.sql.projection-order@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-blob@thinkorm4` | 验收 |
 | `sql-generation-execution/oracle/` | [OracleBlobBatchWriteTest.php](tests/thinkorm4/sql-generation-execution/oracle/OracleBlobBatchWriteTest.php) | `testInsertAllByKeysBindsBlobBytes()` | oracle | `adapter.oracle.batch-insert-by-keys-blob@thinkorm4` | 验收 |
 | `sql-generation-execution/mysql/` | [MySqlCursorResultTypeTest.php](tests/thinkorm4/sql-generation-execution/mysql/MySqlCursorResultTypeTest.php) | `testMySqlCursorPreservesBinaryAndFloatTypes()` | mysql | `adapter.result.mysql.cursor-types@thinkorm4` | 验收 |

@@ -11,7 +11,7 @@
     },
     "require": {
         "php": "~8.0.0",
-        "kingbase/thinkorm4-kingbase": "1.0.0",
+        "kingbase/thinkorm4-kingbase": "1.0.2",
         "topthink/think-orm": "4.0.51"
     },
     "scripts": {

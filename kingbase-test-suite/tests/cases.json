@@ -4,6 +4,214 @@
   "policy": "本分支的金仓 PHPUnit 测试用例。",
   "tests": [
     {
+      "id": "adapter.sql.empty-write-conditions@thinkorm4",
+      "logical_id": "adapter.sql.empty-write-conditions",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest",
+      "method": "testEmptyWriteConditionsAreRejected",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "空写入条件保护",
+      "section": "SQL生成与执行",
+      "sha256": "37f55d4aa116a46532a55d2543dbf1e527994a47f5ee564084c47933561a20ec",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "空闭包更新和删除、显式全表操作",
+        "expected": "空条件被拒绝，原记录保持不变；显式全表操作按条件执行。",
+        "backend_scope": "仅金仓"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.sql.null-bindings@thinkorm4",
+      "logical_id": "adapter.sql.null-bindings",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest",
+      "method": "testNullBindingsPreserveSqlNull",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "NULL 参数绑定",
+      "section": "SQL生成与执行",
+      "sha256": "37f55d4aa116a46532a55d2543dbf1e527994a47f5ee564084c47933561a20ec",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "IN、NOT IN 条件包含 NULL，固定字段批量新增 NULL 整数值",
+        "expected": "条件遵循 SQL NULL 语义，整数列实际存储 NULL。",
+        "backend_scope": "仅金仓"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.sql.template-literals@thinkorm4",
+      "logical_id": "adapter.sql.template-literals",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest",
+      "method": "testSqlTemplateTokensRemainLiteral",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "SQL 模板标记字面量保留",
+      "section": "SQL生成与执行",
+      "sha256": "37f55d4aa116a46532a55d2543dbf1e527994a47f5ee564084c47933561a20ec",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "包含 SQL 模板标记的原始查询条件、单条和批量新增及更新、删除",
+        "expected": "查询条件与写入值均保持原内容，删除目标记录正确。",
+        "backend_scope": "仅金仓"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.sql.single-row-offset@thinkorm4",
+      "logical_id": "adapter.sql.single-row-offset",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest",
+      "method": "testSingleRowReadsPreserveOffset",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "单条查询分页偏移",
+      "section": "SQL生成与执行",
+      "sha256": "37f55d4aa116a46532a55d2543dbf1e527994a47f5ee564084c47933561a20ec",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "设置 offset 或页码后调用 find、value",
+        "expected": "返回对应位置的单条记录，未指定 offset 时返回首条。",
+        "backend_scope": "仅金仓"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.sql.cache-bind-result-shape@thinkorm4",
+      "logical_id": "adapter.sql.cache-bind-result-shape",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest",
+      "method": "testQueryCacheSeparatesBindingsAndResultShapes",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "查询缓存参数与结果隔离",
+      "section": "SQL生成与执行",
+      "sha256": "37f55d4aa116a46532a55d2543dbf1e527994a47f5ee564084c47933561a20ec",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "不同绑定值、不同查询方法及主键更新后的自动缓存读取",
+        "expected": "缓存按参数和结果形状区分，重复读取命中，主键更新后不返回旧值。",
+        "backend_scope": "仅金仓"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.sql.optimistic-lock-conflict@thinkorm4",
+      "logical_id": "adapter.sql.optimistic-lock-conflict",
+      "file": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest",
+      "method": "testOptimisticLockRejectsStaleUpdates",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "乐观锁冲突保护",
+      "section": "SQL生成与执行",
+      "sha256": "37f55d4aa116a46532a55d2543dbf1e527994a47f5ee564084c47933561a20ec",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "两个模型读取同一记录后依次更新，过期模型重试；普通更新未命中",
+        "expected": "过期模型更新抛出异常，已提交记录不变，普通零行更新返回0。",
+        "backend_scope": "仅金仓"
+      },
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.sql.projection-order@thinkorm4",
+      "logical_id": "adapter.sql.projection-order",
+      "file": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerProjectionOrderTest",
+      "method": "testOrderByUnselectedField",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "非投影字段排序",
+      "section": "SQL生成与执行",
+      "sha256": "1a471514c8940296d72ae8730e61abfb75eacf4317eea768883b22127ee7d814",
+      "original_id": null,
+      "source_references": [],
+      "catalog": {
+        "scenario": "只查询名称字段并按 id 排序，验证分页和字段别名",
+        "expected": "顺序及分页记录正确，返回字段与指定投影一致。",
+        "backend_scope": "仅金仓"
+      },
+      "package_group": "adapter-points"
+    },
+    {
       "id": "adapter.mysql.bit-bound-write@thinkorm4",
       "logical_id": "adapter.mysql.bit-bound-write",
       "file": "tests/thinkorm4/transaction-data-types/MySqlNumericResultTest.php",
@@ -47,7 +255,7 @@
       "execution": "integration",
       "title": "按带引号或别名的限定表名读取字段",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2188,7 +2396,7 @@
       "execution": "integration",
       "title": "SQL Server字段结构读取",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
       "original_id": "2.4.9",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
@@ -2517,7 +2725,7 @@
       "execution": "integration",
       "title": "显式限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2550,7 +2758,7 @@
       "execution": "integration",
       "title": "未限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2583,7 +2791,7 @@
       "execution": "integration",
       "title": "读取不存在的表返回空字段列表",
       "section": "元数据与主键",
-      "sha256": "adef3d62358811c0a6a728b3d1c0da24c88cae96978ad3de0453ae06beec903c",
+      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
       "original_id": null,
       "source_references": [],
       "catalog": {

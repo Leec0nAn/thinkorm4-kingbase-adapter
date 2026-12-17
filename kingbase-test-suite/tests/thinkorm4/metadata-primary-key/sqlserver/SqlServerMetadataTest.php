@@ -23,13 +23,14 @@ class SqlServerMetadataTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
             $row = array_change_key_case($row);
             $catalog[$row['column_name']] = $row;
         }
-        $this->log('inherited_sqlserver_metadata', array('fields' => $fields, 'catalog' => $catalog));
+        $this->log('sqlserver_metadata', array('fields' => $fields, 'catalog' => $catalog));
         foreach ($fields as $name => $field) {
             $this->assertSame($name, $field['name']);
             $this->assertSame(strtolower((string) $catalog[$name]['data_type']), strtolower((string) $field['type']));
             $this->assertSame($catalog[$name]['column_default'], $field['default']);
-            // 核对原框架公开标记规则，不额外创造Identity或非空识别能力。
-            $this->assertSame('' === (string) $catalog[$name]['is_nullable'], $field['notnull']);
+            $nullable = (string) $catalog[$name]['is_nullable'];
+            $this->assertSame('kingbase' === $this->backend() ? 'NO' === strtoupper($nullable) : '' === $nullable,
+                $field['notnull']);
             $this->assertSame(false, $field['autoinc']);
         }
         $this->assertSame(true, $fields['id']['primary']);

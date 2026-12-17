@@ -4,6 +4,24 @@
   "applied": true,
   "files": [
     {
+      "old": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "adapter-points",
+      "before_sha256": "37f55d4aa116a46532a55d2543dbf1e527994a47f5ee564084c47933561a20ec",
+      "package_group": "adapter-points"
+    },
+    {
+      "old": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php",
+      "new": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php",
+      "framework": "thinkorm4",
+      "module": "sql-generation-execution",
+      "role": "adapter-points",
+      "before_sha256": "1a471514c8940296d72ae8730e61abfb75eacf4317eea768883b22127ee7d814",
+      "package_group": "adapter-points"
+    },
+    {
       "old": "tests/adapter-points/thinkorm4/DriverLoadingTest.php",
       "new": "tests/thinkorm4/framework-access/DriverLoadingTest.php",
       "framework": "thinkorm4",
@@ -1448,6 +1466,8 @@
     }
   ],
   "class_map": {
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\BusinessSafetyTest": "tests/thinkorm4/sql-generation-execution/shared/BusinessSafetyTest.php",
+    "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\SqlServerProjectionOrderTest": "tests/thinkorm4/sql-generation-execution/sqlserver/SqlServerProjectionOrderTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\DriverLoadingTest": "tests/thinkorm4/framework-access/DriverLoadingTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
     "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ModeDetectionTest": "tests/thinkorm4/connection-session/ModeDetectionTest.php",
