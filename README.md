@@ -22,12 +22,14 @@ php -r 'print_r(PDO::getAvailableDrivers());'
 
 ## 安装
 
-在已有项目根目录执行：
+在已有项目根目录执行以下命令，Composer 将安装与当前项目兼容的最新稳定版本：
 
 ```bash
 composer config repositories.kingbase-adapter vcs https://github.com/Leec0nAn/thinkorm4-kingbase-adapter.git
-composer require 'kingbase/thinkorm4-kingbase:^1.0'
+composer require kingbase/thinkorm4-kingbase
 ```
+
+已安装的项目可执行 `composer update kingbase/thinkorm4-kingbase` 更新适配包。
 
 如果项目已使用带金仓连接器的 ThinkORM 适配分支，不要同时安装此包。
 
