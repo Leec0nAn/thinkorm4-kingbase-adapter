@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "801cb60c72c20c56e6eaafbbe1e2b3fd",
+    "content-hash": "f9905d4450878471091a77d3daaf5f6d",
     "packages": [
         {
             "name": "kingbase/thinkorm4-kingbase",
-            "version": "v1.0.2",
+            "version": "v1.0.3",
             "source": {
                 "type": "git",
                 "url": "git@github.com:Leec0nAn/thinkorm4-kingbase-adapter.git",
-                "reference": "db901af030147f5491aeab479f74c3d274fcf528"
+                "reference": "10fab842587e7376c5c4527eb5c8734b272d50df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Leec0nAn/thinkorm4-kingbase-adapter/zipball/db901af030147f5491aeab479f74c3d274fcf528",
-                "reference": "db901af030147f5491aeab479f74c3d274fcf528",
+                "url": "https://api.github.com/repos/Leec0nAn/thinkorm4-kingbase-adapter/zipball/10fab842587e7376c5c4527eb5c8734b272d50df",
+                "reference": "10fab842587e7376c5c4527eb5c8734b272d50df",
                 "shasum": ""
             },
             "require": {
@@ -36,7 +36,7 @@
                 "Apache-2.0"
             ],
             "description": "KingbaseES connectors and SQL dialects for ThinkORM 4",
-            "time": "2026-12-17T08:05:45+00:00"
+            "time": "2026-12-18T02:32:38+00:00"
         },
         {
             "name": "psr/container",

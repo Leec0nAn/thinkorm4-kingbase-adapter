@@ -255,7 +255,7 @@
       "execution": "integration",
       "title": "按带引号或别名的限定表名读取字段",
       "section": "元数据与主键",
-      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
+      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2396,7 +2396,7 @@
       "execution": "integration",
       "title": "SQL Server字段结构读取",
       "section": "元数据与主键",
-      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
+      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
       "original_id": "2.4.9",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/metadata-primary-key/SqlsrvMetadataTest.php",
@@ -2725,7 +2725,7 @@
       "execution": "integration",
       "title": "显式限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
+      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2758,7 +2758,7 @@
       "execution": "integration",
       "title": "未限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
+      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2791,7 +2791,7 @@
       "execution": "integration",
       "title": "读取不存在的表返回空字段列表",
       "section": "元数据与主键",
-      "sha256": "532f88706328bc93a995df53bc405aba09cca462a997a530b8c34dbb0f348037",
+      "sha256": "10e2931eebf6897a8d1e14c0da868ee99dae36f4f9a22f3f9caa3431ce0020bf",
       "original_id": null,
       "source_references": [],
       "catalog": {

@@ -21,8 +21,8 @@ curl -fL https://getcomposer.org/download/2.11.3/composer.phar \
 
 php8.0 -d "extension=./kingbase-driver/pdo_kdb.so" \
   /tmp/kingbase-composer-2.11.3.phar create-project \
-  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/test-v1.0.7/packages.json \
-  kingbase/thinkorm4-kingbase-test thinkorm4-kingbase-test 1.0.7
+  --repository=https://raw.githubusercontent.com/Leec0nAn/thinkorm4-kingbase-adapter/refs/heads/test/kingbase-integration/packages.json \
+  kingbase/thinkorm4-kingbase-test
 ```
 
 ## 配置测试工程

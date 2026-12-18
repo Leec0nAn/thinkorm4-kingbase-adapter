@@ -2,7 +2,11 @@
 namespace KingbaseTestSuite\ThinkORM4\CoreModes\SqlServer;
 require_once dirname(dirname(dirname(__DIR__))) . '/support/thinkorm4/sqlserver/Models.php';
 
-/** SQL Server语法的共有功能迁移。三条来源路线使用完全相同的输入和断言。 */
+/**
+ * think-orm-kingbase Issue #1：SQL Server 模式下 getFields() 存在 notnull/autoinc 恒为 false、
+ * 主键未过滤 PRIMARY KEY 且仅取首行。
+ * 验证金仓列的非空约束、主键标记及 Identity 自增标记。
+ */
 class SqlServerColumnMetadataAdapterTest extends \KingbaseTestSuite\Support\ThinkORM4TestCase
 {
     use \KingbaseTestSuite\Support\thinkorm4\fixtures\SqlServerCoreFixture;
