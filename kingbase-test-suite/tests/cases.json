@@ -1926,7 +1926,7 @@
       "execution": "integration",
       "title": "建立数据库连接",
       "section": "连接与会话",
-      "sha256": "0da5f8d070d997029769baee530394910140450e70af9f7c04c29f8615684699",
+      "sha256": "7de2a85024e94bb5b8263426f9c615a02b657effef75c2b99744c6cf1d786ddb",
       "original_id": "2.2.1",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
@@ -1981,7 +1981,7 @@
       "execution": "integration",
       "title": "关闭后重新建立连接",
       "section": "连接与会话",
-      "sha256": "0da5f8d070d997029769baee530394910140450e70af9f7c04c29f8615684699",
+      "sha256": "7de2a85024e94bb5b8263426f9c615a02b657effef75c2b99744c6cf1d786ddb",
       "original_id": "2.2.3",
       "source_references": [],
       "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
@@ -13751,7 +13751,61 @@
       "execution": "integration",
       "title": "重建物理连接时拒绝服务端模式错配",
       "section": "连接与会话",
-      "sha256": "0da5f8d070d997029769baee530394910140450e70af9f7c04c29f8615684699",
+      "sha256": "7de2a85024e94bb5b8263426f9c615a02b657effef75c2b99744c6cf1d786ddb",
+      "original_id": null,
+      "source_references": [],
+      "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest",
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.connection.initialization-lifetime@thinkorm4",
+      "logical_id": "adapter.connection.initialization-lifetime",
+      "file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest",
+      "method": "testInitializationFollowsPdoLifetime",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "连接初始化记录随 PDO 生命周期释放",
+      "section": "连接与会话",
+      "sha256": "7de2a85024e94bb5b8263426f9c615a02b657effef75c2b99744c6cf1d786ddb",
+      "original_id": null,
+      "source_references": [],
+      "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "legacy_class": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest",
+      "package_group": "adapter-points"
+    },
+    {
+      "id": "adapter.connection.silent-session-query-failure@thinkorm4",
+      "logical_id": "adapter.connection.silent-session-query-failure",
+      "file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
+      "klass": "KingbaseTestSuite\\ThinkORM4\\AdapterPoints\\ConnectionLifecycleTest",
+      "method": "testSilentSessionQueryFailureAllowsRetry",
+      "framework": "thinkorm4",
+      "frameworks": [
+        "ThinkORM 4"
+      ],
+      "modes": [
+        "MySQL",
+        "Oracle",
+        "SQL Server"
+      ],
+      "group": "adapter-points",
+      "kind": "supplemental",
+      "execution": "integration",
+      "title": "静默模式会话查询失败诊断与重试",
+      "section": "连接与会话",
+      "sha256": "7de2a85024e94bb5b8263426f9c615a02b657effef75c2b99744c6cf1d786ddb",
       "original_id": null,
       "source_references": [],
       "legacy_file": "tests/thinkorm4/connection-session/ConnectionLifecycleTest.php",
@@ -13760,7 +13814,7 @@
     }
   ],
   "counts": {
-    "adapter-points": 73,
+    "adapter-points": 75,
     "stored-programs": 76,
     "framework-regression": 39,
     "core": 312
