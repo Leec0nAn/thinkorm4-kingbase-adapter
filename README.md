@@ -38,9 +38,7 @@ curl -fL https://phar.phpunit.de/phpunit-9.6.34.phar \
 
 ## 运行测试
 
-在 VS Code 中打开测试工程下的 `kingbase-test-suite/`，选择「终端 → 运行任务」，再选择「金仓测试：运行全部交付用例」或「金仓测试：运行指定测试类」。
-
-也可在测试工程根目录执行命令：
+在测试工程根目录执行以下命令。MySQL 原框架测试复用测试工程根目录的 `tests/orm/` 中的官方用例。
 
 ### 运行全部交付用例
 
@@ -50,11 +48,12 @@ kingbase-test-suite/runners/php80 /tmp/kingbase-composer-2.11.3.phar test
 
 ### 运行指定用例
 
-在 `kingbase-test-suite/PLAN-INDEX.md` 中查找模式和用例编号。例如，运行 MySQL 连接用例：
+在 `kingbase-test-suite/PLAN-INDEX.md` 中查找模式和测试类。例如，运行 MySQL 的数据库管理测试类：
 
 ```bash
-php8.0 kingbase-test-suite/runners/run_phpunit.php --run --delivery \
-  --framework thinkorm4 --mode mysql --case '2.2.1@thinkorm4'
+kingbase-test-suite/runners/php80 kingbase-test-suite/runners/run_phpunit.php --run --delivery \
+  --framework thinkorm4 --mode mysql --class DbManagerTest \
+  --auto-isolated-database
 ```
 
-结果保存在 `kingbase-test-suite/results/`。
+结果保存在 `kingbase-test-suite/results/`。MySQL 原框架测试使用本轮新建的隔离库，测试结束后自动清理。
